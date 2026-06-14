@@ -1,0 +1,28 @@
+import mongoose, { Document, Schema } from 'mongoose';
+
+export interface Message extends Document {
+  content: string;
+  createdAt: Date
+}
+
+const MessageSchema: Schema<Message> = new Schema({
+    content:{
+        type: String,
+        required: true
+    },
+    createdAt: {
+        type: Date,
+        default: Date.now,
+        required: true
+    }
+})
+
+export interface User extends Document {
+  username: string;
+  email: string;
+  password: string;
+  verifycode: string;
+  verifycodeExpires: Date;
+  acceptingmessages: boolean;
+  message: Message[];
+}
